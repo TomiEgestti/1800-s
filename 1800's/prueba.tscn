@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://chkt80nv036dv"]
+
+[ext_resource type="Script" uid="uid://88p111o3q3yn" path="res://camera_rig.gd" id="1_71jk5"]
+[ext_resource type="PackedScene" uid="uid://blm6ghv5axom" path="res://Escenas/gaucho.tscn" id="3_rcdd3"]
+[ext_resource type="PackedScene" uid="uid://qsp4s2b6uog5" path="res://Escenas/HUD.tscn" id="5_i2p14"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6q2nl"]
+size = Vector3(40, 0.5, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ygqo1"]
+size = Vector3(40, 0.5, 40)
+
+[node name="Prueba" type="Node3D" unique_id=745847701]
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=1297167009 node_paths=PackedStringArray("target")]
+script = ExtResource("1_71jk5")
+target = NodePath("../Gaucho")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=1309735645]
+transform = Transform3D(1, 0, 0, 0, 0.76604444, 0.6427876, 0, -0.6427876, 0.76604444, 8, 8, 8)
+
+[node name="Cajas" type="Node3D" parent="." unique_id=556834109]
+
+[node name="Piso" type="StaticBody3D" parent="Cajas" unique_id=2015918617]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cajas/Piso" unique_id=388803828]
+mesh = SubResource("BoxMesh_6q2nl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cajas/Piso" unique_id=1030584577]
+shape = SubResource("BoxShape3D_ygqo1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=541391674]
+transform = Transform3D(1, 0, 0, 0, 0.76604444, 0.6427876, 0, -0.6427876, 0.76604444, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Hud" parent="." unique_id=1419466130 instance=ExtResource("5_i2p14")]
+
+[node name="Gaucho" parent="." unique_id=1706599503 instance=ExtResource("3_rcdd3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8170834, 0)
+speed = 8.0
+acceleration = 20.0
+turn_speed = 15.0
+sprint_speed = 16.0
+attack_brake_deceleration = 14.0

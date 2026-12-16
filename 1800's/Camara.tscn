@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c4uuhuuei2bk"]
+
+[node name="CameraRig" type="Node3D" unique_id=184960245]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=614186720]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 10, 12, 10)
+current = true

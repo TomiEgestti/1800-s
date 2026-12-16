@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://blm6ghv5axom"]
+
+[ext_resource type="Script" uid="uid://d2miuankywblw" path="res://gaucho.gd" id="1_b5tdq"]
+[ext_resource type="Script" uid="uid://dsiesoakfpfdv" path="res://salud_component.gd" id="2_oqm2v"]
+[ext_resource type="Script" uid="uid://bybbkcops3odf" path="res://resistencia_component.gd" id="3_p6cni"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ygqo1"]
+size = Vector3(0.8, 1.8, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5a71"]
+albedo_color = Color(0.13147733, 0.82677776, 0.97754925, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7rnak"]
+size = Vector3(0.8, 1.8, 0.8)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6q2nl"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_6q2nl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rcdd3"]
+albedo_color = Color(1, 0.09019608, 0.011764706, 1)
+
+[node name="Gaucho" type="CharacterBody3D" unique_id=1706599503]
+script = ExtResource("1_b5tdq")
+acceleration = 25.0
+turn_speed = 20.0
+attack_cooldown = 0.2
+attack_stamina_cost = 10.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=765461194]
+mesh = SubResource("BoxMesh_ygqo1")
+surface_material_override/0 = SubResource("StandardMaterial3D_i5a71")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1152189527]
+shape = SubResource("BoxShape3D_7rnak")
+
+[node name="FacónHitbox" type="Area3D" parent="." unique_id=119412453]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FacónHitbox" unique_id=1638674149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+shape = SubResource("CapsuleShape3D_6q2nl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FacónHitbox" unique_id=2098675232]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0.25, 0.2, -1.4)
+visible = false
+mesh = SubResource("PrismMesh_6q2nl")
+surface_material_override/0 = SubResource("StandardMaterial3D_rcdd3")
+
+[node name="Salud" type="Node" parent="." unique_id=381773457]
+script = ExtResource("2_oqm2v")
+
+[node name="Resistencia" type="Node" parent="." unique_id=574963312]
+script = ExtResource("3_p6cni")
+tasa_regeneracion = 30.0
+demora_regeneracion = 0.38
