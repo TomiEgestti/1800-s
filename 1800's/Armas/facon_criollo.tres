@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ArmaData" format=3 uid="uid://bijppu7b3jjol"]
+
+[ext_resource type="Script" uid="uid://ir7tgoh6sxth" path="res://Scripts/Combate/arma_data.gd" id="1_lnbpn"]
+
+[resource]
+script = ExtResource("1_lnbpn")
+id = &"facon_criollo"
+costo_stamina = 15.0
+cooldown_ataque = 0.2
+freno_inercia = 16.0
+metadata/_custom_type_script = "uid://ir7tgoh6sxth"

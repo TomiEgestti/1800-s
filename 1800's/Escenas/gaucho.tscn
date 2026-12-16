@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://blm6ghv5axom"]
 
-[ext_resource type="Script" uid="uid://d2miuankywblw" path="res://gaucho.gd" id="1_b5tdq"]
-[ext_resource type="Script" uid="uid://dsiesoakfpfdv" path="res://salud_component.gd" id="2_oqm2v"]
-[ext_resource type="Script" uid="uid://bybbkcops3odf" path="res://resistencia_component.gd" id="3_p6cni"]
+[ext_resource type="Script" uid="uid://d2miuankywblw" path="res://Scripts/gaucho.gd" id="1_b5tdq"]
+[ext_resource type="Script" uid="uid://dsiesoakfpfdv" path="res://Scripts/salud_component.gd" id="2_oqm2v"]
+[ext_resource type="Script" uid="uid://bybbkcops3odf" path="res://Scripts/resistencia_component.gd" id="3_p6cni"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ygqo1"]
 size = Vector3(0.8, 1.8, 0.8)
